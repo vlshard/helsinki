@@ -1,0 +1,20 @@
+{
+    "teema": "Talvinen joulu",
+    "ajankohta": {
+        "paiva": "18.12.2026",
+        "aika": "18:00"
+    },
+    "tila": {
+        "nimi": "Juhlasali",
+        "osoite": "Helsinki"
+    },
+    "osallistujat": {
+        "lukumaara": 4,
+        "nimet": [
+            "Anna",
+            "Mikko",
+            "Laura",
+            "Ville"
+        ]
+    }
+}

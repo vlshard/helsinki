@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapahtumat Malmitalossa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Tapahtumat Malmitalossa</h1>
+</header>
+
+<nav>
+    <a href="index.html">Etusivu</a>
+    <a href="pikkujoulu.html">Pikkujoulu</a>
+    <a href="saa.html">Sää Helsingissä</a>
+    <a href="tapahtumat.html">Tapahtumat</a>
+    <a href="kamera.html">Liikennekamera</a>
+    <a href="junat.html">Junat</a>
+</nav>
+
+<h2>Malmitalon tulevat tapahtumat</h2>
+
+<div id="tiedot"></div>
+
+<script>
+fetch("https://api.hel.fi/linkedevents/v1/event/?location=tprek:8740&start=today&format=json")
+    .then(response => response.json())
+    .then(data => {
+
+        const tiedot = document.getElementById("tiedot");
+
+        data.data.forEach(tapahtuma => {
+
+            const otsikko = document.createElement("h3");
+            otsikko.textContent = tapahtuma.name.fi;
+            tiedot.appendChild(otsikko);
+
+            const aika = document.createElement("p");
+            aika.textContent = "Alkaa: " + tapahtuma.start_time;
+            tiedot.appendChild(aika);
+
+            const kuvaus = document.createElement("p");
+            kuvaus.textContent = tapahtuma.short_description?.fi || "Ei kuvausta saatavilla.";
+            tiedot.appendChild(kuvaus);
+
+        });
+
+    })
+    .catch(error => {
+        document.getElementById("tiedot").textContent =
+            "Tietojen lataaminen epäonnistui.";
+        console.error(error);
+    });
+</script>
+
+</body>
+</html>

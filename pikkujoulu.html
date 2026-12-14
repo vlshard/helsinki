@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pikkujoulu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Pikkujoulu</h1>
+</header>
+
+<nav>
+    <a href="index.html">Etusivu</a>
+    <a href="pikkujoulu.html">Pikkujoulu</a>
+    <a href="saa.html">Sää Helsingissä</a>
+    <a href="tapahtumat.html">Tapahtumat</a>
+    <a href="kamera.html">Liikennekamera</a>
+    <a href="junat.html">Junat</a>
+</nav>
+
+<h2>Pikkujoulun tiedot</h2>
+
+<div id="tiedot"></div>
+
+<script>
+fetch("pikkujoulu.json")
+    .then(response => response.json())
+    .then(data => {
+
+        const tiedot = document.getElementById("tiedot");
+
+        tiedot.innerHTML = `
+            <h3>Teema: ${data.teema}</h3>
+
+            <p>Päivä: ${data.ajankohta.paiva}</p>
+            <p>Alkamisaika: ${data.ajankohta.aika}</p>
+
+            <h3>Juhlapaikka</h3>
+            <p>${data.tila.nimi}</p>
+            <p>Osoite: ${data.tila.osoite}</p>
+
+            <h3>Osallistujat</h3>
+            <p>Osallistujien lukumäärä: ${data.osallistujat.lukumaara}</p>
+
+            <ul>
+                ${data.osallistujat.nimet.map(nimi => `<li>${nimi}</li>`).join("")}
+            </ul>
+        `;
+    })
+    .catch(error => {
+        document.getElementById("tiedot").textContent =
+            "Tietojen lataaminen epäonnistui.";
+        console.error(error);
+    });
+</script>
+
+</body>
+</html>

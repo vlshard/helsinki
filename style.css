@@ -1,0 +1,48 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+h1 {
+    background-color: #34568b;
+    color: white;
+    padding: 30px;
+    margin: 0;
+}
+
+nav {
+    background-color: #dce6f2;
+    padding: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #243b60;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #e67e22;
+}
+
+h2 {
+    margin-top: 30px;
+}
+
+#tiedot {
+    background-color: white;
+    padding: 20px;
+    margin: 30px auto;
+    max-width: 800px;
+    border-radius: 10px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+pre {
+    white-space: pre-wrap;
+}

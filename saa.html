@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sää Helsingissä</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Sää Helsingissä</h1>
+</header>
+
+<nav>
+    <a href="index.html">Etusivu</a>
+    <a href="pikkujoulu.html">Pikkujoulu</a>
+    <a href="saa.html">Sää Helsingissä</a>
+    <a href="tapahtumat.html">Tapahtumat</a>
+    <a href="kamera.html">Liikennekamera</a>
+    <a href="junat.html">Junat</a>
+</nav>
+
+<h2>Helsingin tämänhetkinen sää</h2>
+
+<div id="tiedot"></div>
+
+<script>
+fetch("https://api.open-meteo.com/v1/forecast?latitude=60.17&longitude=24.94&current_weather=true")
+    .then(response => response.json())
+    .then(data => {
+
+        const tiedot = document.getElementById("tiedot");
+
+        const lampotila = document.createElement("p");
+        lampotila.textContent = "Lämpötila: " + data.current_weather.temperature + " °C";
+        tiedot.appendChild(lampotila);
+
+        const tuuli = document.createElement("p");
+        tuuli.textContent = "Tuulen nopeus: " + data.current_weather.windspeed + " km/h";
+        tiedot.appendChild(tuuli);
+
+        const suunta = document.createElement("p");
+        suunta.textContent = "Tuulen suunta: " + data.current_weather.winddirection + "°";
+        tiedot.appendChild(suunta);
+
+        const aika = document.createElement("p");
+        aika.textContent = "Havaintoaika: " + data.current_weather.time;
+        tiedot.appendChild(aika);
+
+    })
+    .catch(error => {
+        document.getElementById("tiedot").textContent =
+            "Tietojen lataaminen epäonnistui.";
+        console.error(error);
+    });
+</script>
+
+</body>
+</html>

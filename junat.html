@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Junat Helsingistä Keravalle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Junat Helsingistä Keravalle</h1>
+</header>
+
+<nav>
+    <a href="index.html">Etusivu</a>
+    <a href="pikkujoulu.html">Pikkujoulu</a>
+    <a href="saa.html">Sää Helsingissä</a>
+    <a href="tapahtumat.html">Tapahtumat</a>
+    <a href="kamera.html">Liikennekamera</a>
+    <a href="junat.html">Junat</a>
+</nav>
+
+<h2>Junien aikataulut</h2>
+
+<div id="tiedot"></div>
+
+<script>
+fetch("https://rata.digitraffic.fi/api/v1/live-trains/station/HKI?departing_trains=100&include_nonstopping=false")
+    .then(response => response.json())
+    .then(data => {
+
+        const tiedot = document.getElementById("tiedot");
+
+        for (var i = 0; i < data.length; i++) {
+
+            var lahtoaika = "";
+
+            for (var j = 0; j < data[i].timeTableRows.length; j++) {
+
+                if (data[i].timeTableRows[j].stationShortCode == "HKI" &&
+                    data[i].timeTableRows[j].type == "DEPARTURE") {
+
+                    var pvm = data[i].timeTableRows[j].scheduledTime;
+                    lahtoaika = pvm.substr(0, 10) + " kello: " + pvm.substr(11, 5);
+                }
+
+                if (data[i].timeTableRows[j].stationShortCode == "KE" &&
+                    data[i].timeTableRows[j].type == "DEPARTURE") {
+
+                    const juna = document.createElement("div");
+
+                    const otsikko = document.createElement("h3");
+                    otsikko.textContent = "Juna " + data[i].trainNumber;
+                    juna.appendChild(otsikko);
+
+                    const tyyppi = document.createElement("p");
+                    tyyppi.textContent = "Junan tyyppi: " + data[i].trainCategory;
+                    juna.appendChild(tyyppi);
+
+                    const lahto = document.createElement("p");
+                    lahto.textContent = "Lähtö Helsingistä: " + lahtoaika;
+                    juna.appendChild(lahto);
+
+                    var keravaAika = data[i].timeTableRows[j].scheduledTime;
+                    const saapuminen = document.createElement("p");
+                    saapuminen.textContent = "Lähtö Keravalta: " +
+                        keravaAika.substr(0, 10) + " kello: " + keravaAika.substr(11, 5);
+                    juna.appendChild(saapuminen);
+
+                    tiedot.appendChild(juna);
+                }
+            }
+        }
+
+        if (tiedot.innerHTML == "") {
+            tiedot.textContent = "Keravalle meneviä junia ei löytynyt.";
+        }
+
+    })
+    .catch(error => {
+        document.getElementById("tiedot").textContent =
+            "Tietojen lataaminen epäonnistui.";
+        console.error(error);
+    });
+</script>
+
+</body>
+</html>
